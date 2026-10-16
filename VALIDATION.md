@@ -1,3 +1,11 @@
+> Architecture refactor (2026-09-30): historical rows below apply to prior revisions, not the new Soul / Always Online / Three Rooms / Dialogue workflow. Changing the description invalidates reuse of the old discovery result for this revision. New evals are acceptance specifications, not passing host runs. README claims have not been expanded. See [current acceptance procedure](evals/FUFU-ARCHITECTURE-RUNBOOK.md).
+
+Current revision: package and standard frontmatter validation passed; Codex, WorkBuddy and TeleAgent development bundles built. A [manually orchestrated native Three Rooms sample](evals/architecture-room-sample.md) exercised distinct contexts, serial artifact handoff, full dream-outcome mapping and Parent synthesis. This is scoped sample evidence, not validation of automatic orchestration. Always Online across user turns, native three-beat dialogue, revised implicit activation, and execution-after-synthesis remain Runtime unverified. No historical capability row is promoted for this refactor.
+
+Routing refinement: Parent is now the default for ordinary conversation, ideas, research and bounded work. Three Rooms requires an explicit request or a consequential decision with substantial uncertainty that benefits from all three perspectives. `lightweight-routing.json` specifies this boundary; no new runtime pass is claimed. Local OMP 18.2.1 source confirms shared `.agents/skills` discovery and project/shared AGENTS.md support. Existing user-level Fufu copies were observed to be older copied installations; global installation and bootstrap instructions were not changed during this discovery.
+
+Dialogue refinement: Parent now actively invites user assessment before closing substantive project topics and discusses material direction changes through native Ask. Ordinary authorized work continues without approval rituals. Technical choices normally receive multiple task-relevant research passes on the direct path. A native asynchronous Ask was sent in the current Parent session to explore preferred questioning tone; until an actual answer and Parent reaction are observed, this establishes only question delivery, not a completed three-beat dialogue or an installed-skill behavior pass.
+
 # Validation status
 
 This file records what has actually been observed about Fufu Neko, what has only been packaged or reviewed, and what remains untested. It exists so the README and any release note can state a claim without upgrading a structural check into a behavior verdict.
@@ -23,7 +31,7 @@ Nothing below was upgraded in 2.1.2. This release adds the ability to measure; i
 
 | Capability | Status | Basis |
 | --- | --- | --- |
-| Codex skill discovery | Runtime validated | The canonical directory was discovered from a Codex skill location and the skill loaded. Observed against the current `description`, which is why that value is frozen for baseline A. |
+| Codex skill discovery | Runtime unverified | Validated earlier against the pre-refactor description only. The description was rewritten on 2026-10-16 (exclusion boundary moved to the second sentence); re-run discovery and boundary cases against it. |
 | Action-request agency | Runtime validated | A clear action request produced the read, reproduce, fix, targeted-verify, full-verify sequence without a pre-work approval gate. |
 | Advice and information split | Runtime validated | Advice and information requests were answered without being read as mutation authorization. |
 | Repository-first answers | Runtime validated | Repository facts came from inspection before the user was asked. |
@@ -84,19 +92,13 @@ python scripts/boundary_run.py record --phase <phase> --case-id <id> --repetitio
 python scripts/boundary_run.py summarize
 ```
 
-## Proposed change, held back on purpose
+## Description change, applied 2026-10-16
 
-The current `description` leads with scope and puts the exclusion boundary last. Codex shortens descriptions first when many skills are installed, so the tail is the part most likely to be dropped. Moving the trigger words earlier is a real improvement.
+Baseline A against the frozen pre-refactor description was never recorded: the Soul / Three Rooms refactor had already changed the description. On 2026-10-16 the user chose to rewrite it again so the exclusion boundary comes second, where Codex tail truncation cannot drop it.
 
-It is not applied yet, and that is deliberate. Codex discovery is currently labeled Runtime validated against the existing description, and the boundary-trigger group is specifically designed to measure that field. Rewriting it before the baseline is recorded would contaminate the comparison.
+Consequence: no before/after comparison exists. Boundary-trigger runs from now on measure the current description only. Keep it only if those runs show no new false positive on the negative-trigger cases; otherwise revise and re-run.
 
-Order of operations: run baseline A against the frozen `description`, record it, then change only the frontmatter `description` in a commit that touches nothing else, then run baseline B in an identical environment. Keep the change only if the boundary behavior improves and no new false positive appears; otherwise revert.
-
-A candidate wording, ready to apply after baseline A exists:
-
-```text
-description: Codebase-first neko engineering partner for repository, product, code, architecture, research, and technical-decision work. Use it for debugging, implementation, refactors, code review, framework or library choices, and any question whose answer may age; it inspects the repository and current sources before answering. Do not use it for simple arithmetic, direct translation, light copyediting, ordinary chat, or formatting-only edits.
-```
+Installation: on 2026-10-16 the copied user-level install in the shared .agents/skills directory was replaced by a Windows junction to the canonical package; the old copy is preserved outside skill-scanning directories. A fresh host session reading the linked path has not been observed yet.
 
 ## Version plan
 
@@ -109,3 +111,16 @@ Plugin packaging starts after that freeze, not before. Tuning the skill and the 
 ## Keeping this current
 
 Update a row only when there is a recorded run or a build artifact behind it. When a sample-validated row is confirmed with a negative control, move it to Runtime validated and note the run. When a new host is exercised, add its row rather than extending another host's claim.
+# ASK portability update (2026-10-14, local working tree)
+
+- ASK entrypoint is a short capability binding rule; conditional details live in `references/ask-binding.md`.
+- `scripts/test_init_hosts.py`: 8 isolated tests passed on Python 3.12. Covers read-only checks, repeated application, backups, unrelated TOML values, unsupported flag preflight, malformed markers and unknown host paths.
+- Read-only live Codex check recognized the Windows npm launcher, confirmed installed flag support, and reported the configured flag as false. No host installation, instruction file or configuration was changed.
+- Canonical package validator and skill-creator validator passed; Codex, WorkBuddy and TeleAgent bundles built successfully; `git diff --check` passed.
+- `evals/boundary-ask.json` adds native Codex calls, unfamiliar names, rejected calls/mode changes, schema errors, diagnostic probe, asynchronous pending input and host-policy restrictions. These are behavioral fixtures, not completed real-host evaluations. Fresh interactive host sessions and transcript inspection remain unverified.
+
+## Native init follow-up (2026-10-14, local working tree)
+
+- User setup now routes explicit `fufu-neko init` to `references/init.md`, using native host tools and approval before each backup/configuration write. No user-side Python requirement.
+- Python setup utility moved to repository `scripts/init_hosts.py` for development/CI; it is outside the skill package. Its isolated regression tests remain in `scripts/test_init_hosts.py`.
+- Added behavioral fixtures for native initialization, per-write approval, declined/gated writes, unknown host paths and probe without initialization. Real host initialization and user approvals have not been exercised; no live host config was changed.
