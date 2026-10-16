@@ -87,6 +87,24 @@ Never place credentials, tokens, private addresses, personal memory, relationshi
 
 ## Use with Codex, WorkBuddy, and TeleAgent
 
+### ASK binding and setup / ASK 绑定与初始化
+
+ASK binds by capability, with native-name hints for Codex (`request_user_input`) and Claude Code (`AskUserQuestion`). In a fresh session, invoke Fufu then type `fufu probe` to report the selected tool and limitations. Detection is untested until a real dialogue tool call succeeds. Details load only when needed: [ASK binding](fufu-neko/references/ask-binding.md).
+
+Initialize through your agent, using its own tools. No Python installation or setup command is needed:
+
+```text
+Claude Code: /fufu-neko init
+Codex:      $fufu-neko init
+Other:      invoke Fufu, then say: fufu-neko init
+```
+
+Only explicit `init` loads [the initialization steps](fufu-neko/references/init.md). The agent inspects this host, proposes minimal config/instruction changes, asks before each write, backs up existing files, and verifies approved edits. Declining or a host permission gate leaves that write unapplied. Restart the host or open a fresh session afterward, invoke Fufu, then type `fufu probe`. A config edit cannot override host policy or prove a real ASK interaction.
+
+ASK 按能力匹配，工具名只作提示。初始化直接交给当前 Agent，无需安装 Python：Claude Code 用 `/fufu-neko init`，Codex 用 `$fufu-neko init`。只有显式 init 才读取步骤；先检查和展示差异，每次写入前询问，备份并验证。宿主禁止写入时给出手动添加的位置和内容。完成后重启宿主或新开会话，再运行 `fufu probe`。
+
+Python is reserved for repository development and CI: `scripts/init_hosts.py` and `scripts/test_init_hosts.py` exercise isolated setup fixtures. They are outside the distributed skill and are not the user initialization path. The skill's Python build/validation scripts are maintainer tools, not runtime requirements.
+
 The same canonical `fufu-neko/` directory is the source for all three hosts. It contains one standard `SKILL.md`; host-specific metadata is generated only when an importer needs it.
 
 ### Codex

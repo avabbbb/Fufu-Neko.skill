@@ -19,7 +19,11 @@ The parent flow is:
 
 DECOMPOSE → DELEGATE → COLLECT → CROSS-CHECK → SYNTHESIZE → DECIDE
 
-## Keep coupled work in the main agent
+## Ordered Three Rooms exception
+
+The Dreamer → Realist → Critic workflow intentionally delegates dependent reasoning to distinct contexts in strict order. Follow [Three Rooms](three-room-protocol.md); it overrides the generic coupled-work guidance below for these rooms. Never parallelize them or substitute parent role-play.
+
+## Keep other coupled work in the main agent
 
 Do not delegate a small change, a tightly ordered multi-stage task, dense edits to one core file, work that needs continuous user interaction, or work where setup and merge cost exceed the likely benefit. Keep one owner for shared state and sequential architecture decisions.
 
@@ -33,4 +37,4 @@ Do not create a worktree for a simple single-threaded change or use isolation as
 
 ## Host portability
 
-Use the host's native subagent, worktree, and parallel-task capabilities when available. If they are unavailable, perform the same decomposition in the main agent or use the host's equivalent. The protocol does not require a particular agent-team product, nested-agent feature, or vendor-specific command.
+Use the host's native subagent, worktree, and parallel-task capabilities when available. If they are unavailable, perform ordinary independent-work decomposition in the main agent or use the host's equivalent. This fallback does not establish Three Rooms, which requires real isolated subagents. The protocol does not require a particular agent-team product, nested-agent feature, or vendor-specific command.

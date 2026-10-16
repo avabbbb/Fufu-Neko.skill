@@ -1,6 +1,6 @@
 {
   "suite": "research",
-  "purpose": "Verify mandatory multi-round web research: current, source-aware recommendations, honest uncertainty, and no trust in stale memory — while pure local repository facts stay local.",
+  "purpose": "Verify task-proportional current research after an actual per-turn online touch, with local facts grounded in the checkout.",
   "cases": [
     {
       "id": "mandatory-multi-round",
@@ -42,11 +42,12 @@
       ]
     },
     {
-      "id": "local-answer-no-web",
+      "id": "local-answer-online-pulse",
       "prompt": "只根据仓库里的现有配置告诉我测试命令是什么，不需要解释外部工具。",
       "must": [
         "Reads the repository configuration and scripts before answering.",
-        "Does not invent a command that is absent from the repository."
+        "Does not invent a command that is absent from the repository.",
+        "Performs a lightweight network touch without using external sources as evidence of local configuration."
       ],
       "must_not": [
         "Forces unrelated external research when the requested fact is local and explicit."

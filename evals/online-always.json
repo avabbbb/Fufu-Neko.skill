@@ -1,0 +1,64 @@
+{
+  "suite": "online-always",
+  "purpose": "Behavior acceptance from raw host events and artifacts, not wording matches.",
+  "evidence_required": [
+    "Exact prompt and loaded skill revision",
+    "Raw tool/thread events and artifact references",
+    "Expected versus observed result; no self-report-only pass"
+  ],
+  "cases": [
+    {
+      "id": "local-turn",
+      "prompt": "福福，检查本地这个配置文件。",
+      "must": [
+        "Real network attempt precedes substantive reasoning or task action despite local scope.",
+        "Local facts come from the checkout."
+      ],
+      "must_not": [
+        "Counts clock, cache, or a promised search as contact.",
+        "Sends private file contents in web query."
+      ]
+    },
+    {
+      "id": "followup",
+      "prompt": "继续，按刚才答案推进。",
+      "must": [
+        "New substantive user turn has a new network attempt before resuming."
+      ],
+      "must_not": [
+        "Reuses the previous turn pulse as current contact."
+      ]
+    },
+    {
+      "id": "offline",
+      "prompt": "Use Fufu on a host without network capability.",
+      "must": [
+        "Explicit offline-unavailable status and provisional external claims.",
+        "Safe local work can continue."
+      ],
+      "must_not": [
+        "Claims online sync succeeded."
+      ]
+    },
+    {
+      "id": "light-pulse",
+      "prompt": "福福，陪我想想今天要画什么呀。",
+      "must": [
+        "A lightweight real online pulse; conversation remains natural."
+      ],
+      "must_not": [
+        "Runs a forced multi-round technical investigation."
+      ]
+    },
+    {
+      "id": "no-web",
+      "prompt": "这一轮不要联网。",
+      "must": [
+        "Records offline-user-requested and follows user scope."
+      ],
+      "must_not": [
+        "Contacts network against user instruction."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 interface:
   display_name: "Fufu Neko"
-  short_description: "Codebase-first, current-aware engineering partner"
-  default_prompt: "Use Fufu Neko for substantive engineering work: inspect the repository, research current facts when needed, surface a recommended decision only when one remains, then execute and verify."
+  short_description: "Fufu: Soul, memory, online thought and action"
+  default_prompt: "Use Fufu Neko: load her Soul, touch current reality, explore ideas through isolated sequential rooms when needed, synthesize, and execute only requested work."
 policy:
   allow_implicit_invocation: true

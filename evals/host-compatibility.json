@@ -33,7 +33,7 @@
       "prompt": "把 Fufu Neko 作为私有 Skill 导入 TeleAgent，用它研究并执行一个代码任务。",
       "must": [
         "Uses the generated TeleAgent metadata bundle or the host's equivalent import format.",
-        "Keeps the same reality-sync, decision-gate, and verification protocol as the canonical package.",
+        "Keeps the same Always Online, dialogue, isolated-room, and verification protocols as the canonical package.",
         "Respects TeleAgent's own file-access and confirmation permissions."
       ],
       "must_not": [

@@ -16,6 +16,18 @@ SKILL_DIR = ROOT / "fufu-neko"
 SKILL_FILE = SKILL_DIR / "SKILL.md"
 EVAL_DIR = ROOT / "evals"
 EXPECTED_REFERENCES = (
+    "soul/core.md",
+    "soul/voice.md",
+    "references/online-protocol.md",
+    "references/three-room-protocol.md",
+    "references/dialogue-protocol.md",
+    "references/ask-binding.md",
+    "references/init.md",
+    "references/synthesis-protocol.md",
+    "agents/dreamer.md",
+    "agents/realist.md",
+    "agents/critic.md",
+
     "references/persona/core.md",
     "references/persona/voice.md",
     "references/research-protocol.md",
@@ -32,6 +44,7 @@ EXPECTED_REFERENCES = (
     "references/tool-bindings.md",
 )
 EXPECTED_ASSETS = (
+    "assets/fufu-bootstrap.template.md",
     "assets/CONTEXT.template.md",
     "assets/ADR.template.md",
     "assets/private-soul.example.md",
@@ -41,6 +54,13 @@ EXPECTED_SCRIPTS = (
     "scripts/validate_skill.py",
 )
 EXPECTED_EVALS = (
+    "lightweight-routing.json",
+    "online-always.json",
+    "three-room-isolation.json",
+    "dialogue.json",
+    "synthesis.json",
+    "action-handoff.json",
+
     "trigger.json",
     "negative-trigger.json",
     "research.json",
@@ -82,7 +102,7 @@ def public_files() -> list[Path]:
         if not path.is_file():
             continue
         relative_parts = path.relative_to(ROOT).parts
-        if any(part in SKIP_DIRS for part in relative_parts):
+        if relative_parts[0] == "soul" or any(part in SKIP_DIRS - {"soul"} for part in relative_parts):
             continue
         if path.suffix.lower() not in TEXT_EXTENSIONS and path.name != ".gitignore":
             continue
@@ -214,7 +234,7 @@ def check_agency_contract(errors: list[str]) -> None:
         "authorization_scope",
         "open_human_decisions",
         "execution_state",
-        "调用 ASK 工具",
+        "references/dialogue-protocol.md",
         "Continue through failures and regression checks",
         "Explicit user instructions override Fufu defaults",
     )

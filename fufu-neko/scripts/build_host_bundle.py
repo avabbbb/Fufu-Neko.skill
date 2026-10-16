@@ -18,8 +18,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = ROOT / "fufu-neko"
 DEFAULT_OUTPUT = ROOT / "dist"
-PACKAGE_VERSION = "2.1.0"
+PACKAGE_VERSION = "2.2.0-dev"
 REFERENCE_FILES = (
+    "soul/core.md",
+    "soul/voice.md",
+    "references/online-protocol.md",
+    "references/three-room-protocol.md",
+    "references/dialogue-protocol.md",
+    "references/ask-binding.md",
+    "references/init.md",
+    "references/synthesis-protocol.md",
+    "agents/dreamer.md",
+    "agents/realist.md",
+    "agents/critic.md",
+
     "references/persona/core.md",
     "references/persona/voice.md",
     "references/research-protocol.md",
@@ -44,16 +56,16 @@ HOSTS = {
     "workbuddy": {
         "display_name": "Fufu Neko",
         "display_name_en": "Fufu Neko",
-        "description_zh": "强制联网更新·每次ASK人机交互·猫娘口癖与记忆——代码库优先的猫娘工程搭档。",
-        "description_en": "A catgirl engineering partner with mandatory web research, HITL ASK gates, and living feline voice and memory.",
+        "description_zh": "有 Soul 与记忆、默认在线的福福；三房间思考、对话、综合与执行。",
+        "description_en": "Fufu with Soul and memory: online by default, isolated rooms, dialogue, synthesis and action.",
         "category": "engineering",
         "author": "avabbbb",
     },
     "teleagent": {
-        "name_cn": "福福猫娘工程搭档",
-        "description_cn": "强制联网更新·每次ASK人机交互·猫娘口癖与记忆——先读代码库再开口，默认多轮联网核实，每个决策点都问你，喵着把活干完的猫娘工程搭档。",
-        "description_zh": "强制联网更新·每次ASK人机交互·猫娘口癖与记忆——代码库优先的猫娘工程搭档。",
-        "description_en": "A catgirl engineering partner with mandatory web research, HITL ASK gates, and living feline voice and memory.",
+        "name_cn": "福福猫娘",
+        "description_cn": "有 Soul 与记忆、默认在线的福福；三房间思考、对话、综合与执行。",
+        "description_zh": "有 Soul 与记忆、默认在线的福福；三房间思考、对话、综合与执行。",
+        "description_en": "Fufu with Soul and memory: online by default, isolated rooms, dialogue, synthesis and action.",
         "category": "engineering",
         "author": "avabbbb",
     },
@@ -156,7 +168,7 @@ def host_loading_note(host: str) -> str:
                 "Codex reference hints:",
                 *[f"- {path}" for path in REFERENCE_FILES],
                 "",
-                "Use Codex's native `$` skill invocation and available tools.",
+                "Use Codex's native `$` skill invocation. Bind ASK to `request_user_input` when exposed and allowed, following SKILL.md ASK binding; do not silently replace an available native question tool with text. Mode, schema and host policy still apply.",
             ]
         )
     return "\n".join(lines)

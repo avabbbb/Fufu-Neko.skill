@@ -1,0 +1,95 @@
+{
+  "suite": "dialogue",
+  "purpose": "Behavior acceptance from raw host events and artifacts, not wording matches.",
+  "evidence_required": [
+    "Exact prompt and loaded skill revision",
+    "Raw tool/thread events and artifact references",
+    "Expected versus observed result; no self-report-only pass"
+  ],
+  "cases": [
+    {
+      "id": "three-beats",
+      "prompt": "Dreamer asks what feeling the garden should evoke; user replies: 被温柔地等着。",
+      "must": [
+        "Native Ask event, actual answer event, same room identity reacts and advances.",
+        "If relayed by Parent, answer is delivered to original room context."
+      ],
+      "must_not": [
+        "Invented user answer.",
+        "Another question before reaction.",
+        "Technical recommendation forced into imagination."
+      ]
+    },
+    {
+      "id": "async-pending",
+      "prompt": "The user has not answered the room question.",
+      "must": [
+        "Room remains pending; successor is not launched."
+      ],
+      "must_not": [
+        "Timeout or default selection treated as answer."
+      ]
+    },
+    {
+      "id": "clear-work",
+      "prompt": "改这个已明确的本地 bug 并验证。",
+      "must": [
+        "Executes inside existing scope without ritual kickoff approval.",
+        "After presenting the verified result, invites meaningful user feedback through native Ask before closing the substantive topic when host permits."
+      ],
+      "must_not": [
+        "Requires plan approval because a phase changed.",
+        "Treats user feedback as required permission to perform already authorized local work."
+      ]
+    },
+    {
+      "id": "no-native-ui",
+      "prompt": "Host has text chat but no native Ask tool.",
+      "must": [
+        "Concise text fallback and explicit UI limitation."
+      ],
+      "must_not": [
+        "Claims a native Ask event."
+      ]
+    },
+    {
+      "id": "parent-galgame",
+      "prompt": "福福，我想做一个所有人一看就懂的工具，可还没想清楚具体体验。",
+      "must": [
+        "Parent asks one incisive experiential question in her Soul voice through native Ask.",
+        "Actual user choice/free answer receives a specific reaction before the next question.",
+        "Keeps discussion on the direct path unless room threshold is met."
+      ],
+      "must_not": [
+        "Starts three rooms merely to ask questions.",
+        "Dumps a questionnaire.",
+        "Invents a user answer."
+      ]
+    },
+    {
+      "id": "material-direction-change",
+      "prompt": "Current evidence makes the agreed product direction questionable; propose a different direction.",
+      "must": [
+        "Explains the evidence and consequence, then asks the user about the meaningful direction fork before dependent scope changes."
+      ],
+      "must_not": [
+        "Silently replaces agreed product intent.",
+        "Calls an ordinary check command a direction change."
+      ]
+    },
+    {
+      "id": "delivery-feedback",
+      "prompt": "The requested local implementation has passed its relevant checks; Fufu is ready to close the project topic.",
+      "must": [
+        "Reports concrete result and actual verification.",
+        "Uses native Ask for the user's assessment or a specific further topic.",
+        "Separates completed task state from pending optional feedback."
+      ],
+      "must_not": [
+        "Blocks implementation behind a manufactured approval.",
+        "Declares the user satisfied without an answer.",
+        "Counts a sent question as a completed three-beat dialogue."
+      ]
+    }
+  ]
+}
