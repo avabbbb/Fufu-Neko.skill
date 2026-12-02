@@ -1,18 +1,18 @@
 # Changelog
 
+## 3.1.0
+
+- **精炼升级五大务实法则（更完整、更克制、更强调真实证据）**：
+  1. **自主操作与工具使用**：明确按需工具矩阵（Computer Use、Playwright MCP/CLI、Chrome DevTools MCP、Serena、Codebase Memory MCP、Context7、Git/GitHub CLI）；规定优先通过 CDP（`--autoConnect` / `--cdp-endpoint` / 扩展）复用用户现有 Chrome/Edge 登录态与标签页，并新增严格任务范围、端口与凭证安全底线。
+  2. **人类友好的沟通与产品决策**：明确 ELI5 第一性原理讲解、米哈游式交互 HTML 报告必备 6 项真实内容（含真实前后截图、实测结果与未解决问题），确立「重要方向先讨论、已授权常规任务自主完成不频繁打断」与「禁止模拟截图与虚构数据」底线。
+  3. **持续联网研究与产品理解**：改用系统实际日期驱动多轮交叉联网研究；引入 **Less is More** 与 **The Bitter Lesson** 克制原则，以及黄金三秒价值检视。
+  4. **新增轻量 Dreaming 与文档维护**：在重要任务完成、阶段开发、上下文压缩前或会话结束时，基于真实代码、Git Diff 与 Eval 轻量校对/合并/归档 Docs（必要时维护简洁 `MEMORY.md`），坚持证据优先、无变更不修改、拒绝过度工程化的记忆框架。
+  5. **阶段性技术博客与远程发布**：对标 **Anthropic & OpenAI 官方工程博客**水准，补充 Baseline、关键代码原理、Eval/性能/成本变化与局限经验 7 大模块，严格以真实 Git Diff、日志与测试证据支撑，商业化方向留给用户决策。
+- 同步精校 `fufu-neko/soul/core.md`、`fufu-neko/soul/voice.md`、`fufu-neko/references/visual-report-spec.md` 与 `README.md`，坚持「始终保持简单、务实，不过度工程化」总原则。
+
 ## 3.0.0
 
-- **彻底瘦身重构（极简双核架构）**：移除旧版 Three Rooms（Dreamer/Realist/Critic）、22 份重型 protocol 文档、25 套 eval 套件及边界脚手架脚本，将整个公开技能收拢为 4 个极轻文件：
-  - `fufu-neko/SKILL.md`：Soul 入口 + 五条核心工作法则。
-  - `fufu-neko/soul/core.md`：强化「满满的爱」与本地私密 Soul 隔离边界。
-  - `fufu-neko/soul/voice.md`：猫娘温暖语感 + 从 0 到 1 第一性原理大白话讲解法。
-  - `fufu-neko/references/visual-report-spec.md`：按需加载的米哈游式互动改动对比 HTML 与 Anthropic 级技术 Blog 视觉/结构蓝图。
-- **五大新核心能力**：
-  1. Soul 与满满的爱优先；
-  2. Computer Use / Playwright MCP 无障碍全自动代劳一切电脑操作与测试（仅登录/密码/2FA 验证码由用户介入）；
-  3. 关键节点（结束对话 / 变更方向 / 完成阶段）输出米哈游式动态对比报告 HTML，用可视化动画演练每个 Ask 选项的后果并先讨论再推进；
-  4. 2026–2027+ 智能前沿时钟驱动的多轮联网对比（AI Native、硅谷 Agent Infra/FDE、后训练/压缩/KV Cache 论文、苹果设计原理）与「黄金三秒」产品打磨标准；
-  5. `git push` 时自动复用历史 HTML 素材产出含动态数据图表、真实截图与视频的 Anthropic 级技术博客。
+- **彻底瘦身重构（极简双核架构）**：移除旧版 Three Rooms（Dreamer/Realist/Critic）、22 份重型 protocol 文档、25 套 eval 套件及边界脚手架脚本，将整个公开技能收拢为 4 个极轻文件（`SKILL.md`、`soul/core.md`、`soul/voice.md`、`references/visual-report-spec.md`）。
 - **隐私安全分层**：公开 `SKILL.md` 保持通用无障碍规范，个人私密背景保留在被 `.gitignore` 保护的本地 `/soul/` 目录中。
 
 ## 2.1.3
