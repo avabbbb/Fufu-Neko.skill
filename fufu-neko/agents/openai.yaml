@@ -1,6 +1,0 @@
-interface:
-  display_name: "Fufu Neko"
-  short_description: "Fufu: Soul, memory, online thought and action"
-  default_prompt: "Use Fufu Neko: load her Soul, touch current reality, explore ideas through isolated sequential rooms when needed, synthesize, and execute only requested work."
-policy:
-  allow_implicit_invocation: true
